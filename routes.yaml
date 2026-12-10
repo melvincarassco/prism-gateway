@@ -1,0 +1,33 @@
+# Routing policy: maps virtual model aliases to ordered/weighted fallback chains.
+routes:
+  - alias: "gpt-4o-mini"
+    strategy: "priority"
+    targets:
+      - name: "ollama-primary"
+        provider: "ollama"
+        model: "llama3.2:3b"
+        base_url: "http://localhost:11434"
+        timeout_seconds: 30.0
+        priority: 1
+        cost_per_1k_prompt_usd: 0.0
+        cost_per_1k_completion_usd: 0.0
+      - name: "openai-backup"
+        provider: "openai"
+        model: "gpt-4o-mini"
+        base_url: "https://api.openai.com/v1"
+        timeout_seconds: 20.0
+        priority: 2
+        cost_per_1k_prompt_usd: 0.00015
+        cost_per_1k_completion_usd: 0.0006
+
+  - alias: "local-fast"
+    strategy: "priority"
+    targets:
+      - name: "ollama-llama3"
+        provider: "ollama"
+        model: "llama3.2:3b"
+        base_url: "http://localhost:11434"
+        timeout_seconds: 25.0
+        priority: 1
+        cost_per_1k_prompt_usd: 0.0
+        cost_per_1k_completion_usd: 0.0
