@@ -1,0 +1,13 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+
+COPY pyproject.toml uv.lock* ./
+RUN uv sync --frozen --no-dev || uv sync --no-dev
+
+COPY backend ./backend
+COPY routes.yaml ./routes.yaml
+
+EXPOSE 8080
+CMD ["uv", "run", "uvicorn", "backend.app.api.main:app", "--host", "0.0.0.0", "--port", "8080"]
